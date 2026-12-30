@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -qo Launcher.zip && cp -r launcher/. .
+      - run: sed -i 's/^import android.widget.\*;/import android.widget.*;\nimport android.media.session.MediaController;/' app/src/main/java/app/glass/Main.java
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
